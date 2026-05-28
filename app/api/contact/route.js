@@ -3,6 +3,9 @@ export const runtime = 'nodejs';
 import connectDB from "@/lib/mongodb";
 import Contact from "../../models/contact";
 import { NextResponse } from "next/server";
+import { Resend } from 'resend';
+const resend = new Resend(process.env.RESEND_API_KEY ?? '');
+
 
 export async function POST(req) {
     try {
@@ -24,6 +27,14 @@ export async function POST(req) {
             name,
             email,
             message,
+        });
+
+        // Send email notification
+        await resend.emails.send({
+            from: "Kunal <onboarding@resend.dev>",
+            to: 'sainikunal621@gmail.com',
+            subject: "New Contact Form Submission",
+            html: `<p>You have a new contact form submission from ${name}.</p><p>Email: ${email}</p><p>Message: ${message}</p>`,
         });
 
         return NextResponse.json({

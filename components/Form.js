@@ -81,31 +81,26 @@ export default function Form() {
     };
 
     return (
-        <div className="flex justify-center items-center min-h-screen bg-gray-100">
+        <div className="flex justify-center items-center">
             <form
                 onSubmit={handleSubmit}
-                className="bg-white p-8 rounded-xl shadow-md w-100"
+                className="bg-gray-200 p-8 rounded-xl shadow-gray-400 shadow-lg max-w-md w-100"
             >
-                <h1 className="text-3xl font-bold mb-6 text-center">
+                <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
                     Contact Form
                 </h1>
 
-                {successMessage && (
-                    <p className="text-green-600 mb-4">
-                        {successMessage}
-                    </p>
-                )}
 
                 {/* Name */}
                 <div className="mb-4">
-                    <label className="block mb-1">Name</label>
+                    <label className="block mb-1 text-gray-700">Name</label>
 
                     <input
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full border p-2 rounded"
+                        className="w-full border-2 p-2 rounded border-gray-300 text-black"
                     />
 
                     {errors.name && (
@@ -117,14 +112,14 @@ export default function Form() {
 
                 {/* Email */}
                 <div className="mb-4">
-                    <label className="block mb-1">Email</label>
+                    <label className="block mb-1 text-gray-700">Email</label>
 
                     <input
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full border p-2 rounded"
+                        className="w-full border-2 p-2 rounded border-gray-300 text-blue-400"
                     />
 
                     {errors.email && (
@@ -136,14 +131,14 @@ export default function Form() {
 
                 {/* Message */}
                 <div className="mb-4">
-                    <label className="block mb-1">Message</label>
+                    <label className="block mb-1 text-gray-700">Message</label>
 
                     <textarea
                         name="message"
                         rows="4"
                         value={formData.message}
                         onChange={handleChange}
-                        className="w-full border p-2 rounded"
+                        className="w-full border-2 p-2 rounded border-gray-300 text-gray-700"
                     ></textarea>
 
                     {errors.message && (
@@ -153,12 +148,16 @@ export default function Form() {
                     )}
                 </div>
 
-                <button
-                    type="submit"
-                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
-                >
-                    Submit
+                <button type="submit" className='px-1 py-1 w-full rounded-full bg-linear-to-br from-purple-600 to-blue-500  text-white mt-3 '>
+                    <span className='block bg-blue-500 text-black hover:bg-black hover:text-white rounded-full px-5 py-2'>Submit</span>
                 </button>
+
+                {successMessage && (
+                    <p className="text-green-600 mt-4">
+                        {successMessage}
+                    </p>
+                )}
+
             </form>
         </div>
     );
