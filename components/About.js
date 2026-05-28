@@ -2,7 +2,7 @@ import React from 'react'
 
 const About = () => {
     return (
-        <div >
+        <div className='mb-2'>
             <h1 className='text-5xl font-bold text-transparent bg-linear-to-r from bg-orange-400 via-black to-white bg-clip-text text-shadow-black text-outline-black gap-2 p-2'>Welcome to</h1>
             <h1 className='text-5xl font-bold text-transparent bg-linear-to-r from bg-orange-400 via-black to-white bg-clip-text text-shadow-black text-outline-black gap-2 p-2'>
                 SHE

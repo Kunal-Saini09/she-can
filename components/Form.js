@@ -81,7 +81,7 @@ export default function Form() {
     };
 
     return (
-        <div className="flex justify-center items-center">
+        <div className="flex justify-center items-center mb-2">
             <form
                 onSubmit={handleSubmit}
                 className="bg-gray-200 p-8 rounded-xl shadow-gray-400 shadow-lg max-w-md w-100"
